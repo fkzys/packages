@@ -1,4 +1,14 @@
-"""Tests for fetch shell detection."""
+"""
+Tests for fetch shell detection.
+
+ Copyright (C) 2026 fkzys <fkzys@proton.me>
+                    https://github.com/fkzys/packages/tree/main/fetch
+
+ SPDX-License-Identifier: AGPL-3.0-or-later
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+"""
 
 import importlib.machinery
 import importlib.util
