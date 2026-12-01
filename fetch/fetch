@@ -153,11 +153,40 @@ def get_cpu(paranoid: bool = False) -> str:
     return full_name
 
 
+_SHELL_NAMES = frozenset({
+    "bash", "csh", "dash", "elvish", "fish", "ksh", "mksh",
+    "nu", "pwsh", "sh", "tcsh", "xonsh", "zsh",
+})
+
+
+def _process_name(pid: int) -> Optional[str]:
+    return read_file(f"/proc/{pid}/comm")
+
+
+def _process_parent(pid: int) -> Optional[int]:
+    stat = read_file(f"/proc/{pid}/stat")
+    if not stat:
+        return None
+    try:
+        return int(stat.rsplit(")", 1)[1].split()[1])
+    except (IndexError, ValueError):
+        return None
+
+
 def get_shell() -> str:
+    """Return the current shell, falling back to the login shell."""
+    pid = os.getppid()
+    for _ in range(4):
+        name = _process_name(pid)
+        if name in _SHELL_NAMES:
+            return name
+        parent = _process_parent(pid)
+        if parent is None:
+            break
+        pid = parent
+
     shell = os.environ.get("SHELL", "")
-    if shell:
-        return os.path.basename(shell)
-    return "Unknown"
+    return os.path.basename(shell) if shell else "Unknown"
 
 
 # -- Custom modules --

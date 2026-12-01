@@ -57,6 +57,14 @@ fetch
 fetch --paranoid
 ```
 
+## Testing
+
+Requires `pytest`; run:
+
+```
+make test
+```
+
 ## Paranoid mode
 
 Reduces fingerprinting by generalizing hardware details:
